@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis J. Rollins — Unreal Engine Technical Designer</title>
+<meta name="description" content="Portfolio of Lewis J. Rollins, Unreal Engine technical designer specialising in procedural animation, gameplay systems, and networked multiplayer.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">LJR</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#personal">Personal Projects</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-bg" style="background-image:url('assets/images/HighresScreenshot00005.jpg')"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Unreal Engine Technical Designer</p>
+      <h1>Lewis J. Rollins</h1>
+      <p class="hero-lede">
+        Five-plus years building gameplay systems, procedural animation, and networked
+        multiplayer for immersive entertainment. I turn ambiguous design problems into
+        shipped, replicated, production-grade Unreal Engine features.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#hero-project">See the flagship project</a>
+        <a class="btn btn-ghost" href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO PROJECT -->
+  <section id="hero-project" class="section hero-project">
+    <div class="wrap">
+      <p class="section-kicker">Flagship project</p>
+      <h2 class="case-title-xl">Procedural Walk Cycle &amp; Foot IK System</h2>
+      <p class="case-subtitle">Full-body procedural locomotion for a social VR platform</p>
+
+      <div class="hero-project-media">
+        <div class="video-pair">
+          <figure>
+            <video controls preload="none" playsinline>
+              <source src="assets/videos/walkcycle-debug.mp4" type="video/mp4">
+            </video>
+            <figcaption>Debug view — cycle timing, foot-lock traces, calibration</figcaption>
+          </figure>
+          <figure>
+            <video controls preload="none" playsinline>
+              <source src="assets/videos/walkcycle-final.mp4" type="video/mp4">
+            </video>
+            <figcaption>Final in-engine result</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero-project-body">
+        <p>
+          Built a procedural walk cycle system using Unreal's Control Rig to replace static
+          animation with fully dynamic, physically grounded locomotion. The system calculates
+          foot placement from spline-based cycle timing, predicts landing spots ahead of
+          movement, and locks feet in place using rotate-around-point math to prevent
+          foot-sliding on turns. A calibration layer lets each user adjust their avatar's limb
+          ratios, so the same rig looks natural across different body proportions. Also refined
+          upper-body arm IK to remove overlap/twist artifacts during interactions.
+        </p>
+
+        <ul class="tag-list">
+          <li>Control Rig</li>
+          <li>Spline-based procedural animation</li>
+          <li>Curve assets for tuning</li>
+          <li>IK systems</li>
+          <li>Per-user calibration</li>
+        </ul>
+
+        <details class="breakdown">
+          <summary>Technical breakdown</summary>
+          <div class="breakdown-content">
+            <h3>The technical challenge</h3>
+            <p>
+              Procedural animation has to look convincing at every speed and turn angle, not
+              just in a demo reel. The hard part was foot locking during direction changes:
+              naive IK causes feet to slide or "moonwalk" when the character rotates mid-stride.
+              Solved this with per-foot cycle percent tracking, curve-evaluated swing timing, and
+              rotate-around-point math to pivot each foot around its own contact point rather
+              than the character's root.
+            </p>
+            <div class="shot-grid">
+              <img src="assets/images/ProceduralRig.PNG" alt="Procedural rig setup" loading="lazy">
+              <img src="assets/images/FootPlacement.PNG" alt="Foot placement calculation" loading="lazy">
+              <img src="assets/images/FootPlacement2.PNG" alt="Foot placement calculation, alternate view" loading="lazy">
+              <img src="assets/images/SplineCalc.PNG" alt="Spline-based cycle timing calculation" loading="lazy">
+              <img src="assets/images/LegIK.PNG" alt="Leg IK graph" loading="lazy">
+              <img src="assets/images/ARMIK.PNG" alt="Arm IK graph" loading="lazy">
+              <img src="assets/images/StopAngleCalc.PNG" alt="Rotate-around-point stop angle calculation" loading="lazy">
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHERWORLD / PROFESSIONAL WORK -->
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="section-kicker">Professional work</p>
+      <h2 class="section-title">OTHERWORLD</h2>
+      <p class="section-intro">Production feature work on OTHERWORLD, a social VR platform — content-driven backend systems, avatar pipelines, and player-facing minigames.</p>
+
+      <div class="case-grid">
+
+        <!-- Content-Driven Portal & Lobby System -->
+        <article class="case-study">
+          <div class="case-media">
+            <video controls preload="none" playsinline>
+              <source src="assets/videos/portal-lobby.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">JSON-driven real-time experience generation and lobby architecture</p>
+            <h3>Content-Driven Portal &amp; Lobby System</h3>
+            <p class="case-overview">
+              Designed and built the system that generates the entire experience-selection
+              interface from live backend data rather than hardcoded menus. Portals for
+              available games/experiences spawn dynamically from a JSON payload, with distinct
+              rules for lobby portals, team-select rooms, and "first portal" placement — plus
+              automatic friend-join portals when a player's friend is already in session.
+            </p>
+            <ul class="tag-list">
+              <li>JSON / data-driven design</li>
+              <li>Real-time backend integration</li>
+              <li>Dynamic actor spawning</li>
+              <li>Replication</li>
+              <li>Live data subscription</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  This is a content-driven architecture problem, not a scripting one: the
+                  system needs to correctly interpret arbitrary backend data (which experiences
+                  exist, which are team-based, which are lobby-only) and generate the right
+                  portal types in the right positions without any of it being manually placed
+                  by a designer. Handled via structured data parsing, conditional
+                  portal-type branching, and JSON subscription so the lobby list can update live.
+                </p>
+                <div class="shot-grid">
+                  <img src="assets/images/PortalLoadStruct.PNG" alt="Portal data struct loading" loading="lazy">
+                  <img src="assets/images/GenLobbyPortals.PNG" alt="Lobby portal generation logic" loading="lazy">
+                  <img src="assets/images/PortalGen2.PNG" alt="Portal generation, alternate view" loading="lazy">
+                  <img src="assets/images/PortalLobbySubscription.PNG" alt="Lobby subscription logic" loading="lazy">
+                  <img src="assets/images/PortalRecieveLobby.PNG" alt="Receiving lobby data" loading="lazy">
+                  <img src="assets/images/GameStateRepArray.PNG" alt="Replicated game state array" loading="lazy">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- RPM Avatar Loading -->
+        <article class="case-study">
+          <div class="case-media">
+            <video controls preload="none" playsinline>
+              <source src="assets/videos/rpm-loading.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">Solving production lag with a custom async loading queue</p>
+            <h3>Ready Player Me Avatar Loading Pipeline</h3>
+            <p class="case-overview">
+              The original avatar system caused noticeable lag as players joined, since all
+              avatars loaded synchronously. Rebuilt the pipeline around Ready Player Me with a
+              custom async queue (working around limitations in the official RPM plugin), using
+              the GLTF plugin's underlying functions directly. Avatars now load one at a time
+              with duplicate-request checking, failure handling, and full mesh post-processing
+              once each avatar completes.
+            </p>
+            <ul class="tag-list">
+              <li>Async / queue architecture</li>
+              <li>Third-party plugin extension</li>
+              <li>GLTF asset pipelines</li>
+              <li>Skeletal mesh runtime manipulation</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  The stock plugin didn't expose the granular control needed to queue and manage
+                  multiple simultaneous avatar loads without frame drops. Went under the hood
+                  into the GLTF plugin's async loading functions to build a proper request queue
+                  with success/failure event handling, so twenty players joining at once loads
+                  smoothly instead of freezing the session.
+                </p>
+                <div class="shot-grid">
+                  <img src="assets/images/LoadQ.PNG" alt="Avatar load queue logic" loading="lazy">
+                  <img src="assets/images/LoadQ2.PNG" alt="Avatar load queue, alternate view" loading="lazy">
+                  <img src="assets/images/RPMLoad2.PNG" alt="RPM avatar load handling" loading="lazy">
+                  <img src="assets/images/LoaderLoadStack.PNG" alt="Loader stack management" loading="lazy">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Ghoston Gala -->
+        <article class="case-study">
+          <div class="case-media">
+            <div class="video-filmstrip">
+              <video controls preload="none" playsinline><source src="assets/videos/ghoston-1.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline><source src="assets/videos/ghoston-2.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline><source src="assets/videos/ghoston-3.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline><source src="assets/videos/ghoston-4.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">Physics-based minigames with replicated reward systems</p>
+            <h3>Ghoston Gala — Archery Range &amp; Wheel of Fortune</h3>
+            <p class="case-overview">
+              Built two flagship attractions for a themed content update: a physics-based
+              archery range with realistic arrow flight/impact and responsive scoring, and a
+              Wheel of Fortune with true spinning physics, a reel-mapped reward system, and
+              server-replicated results so all clients see the same outcome fairly.
+            </p>
+            <ul class="tag-list">
+              <li>Physics simulation</li>
+              <li>Replicated randomness / fairness</li>
+              <li>Reward-table systems</li>
+              <li>Player-facing polish</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  The Wheel of Fortune needed to feel like a real physical wheel (natural
+                  deceleration, visually satisfying stop) while guaranteeing the reward result
+                  was fair and couldn't be manipulated client-side. Solved with
+                  server-authoritative random result generation, a switch-based reward table,
+                  and replicated state so the visual spin lands exactly on the
+                  server-determined outcome for every connected client.
+                </p>
+                <div class="shot-grid">
+                  <img src="assets/images/ArcheryHit.PNG" alt="Archery hit detection" loading="lazy">
+                  <img src="assets/images/ReelMapWOF.PNG" alt="Wheel of Fortune reel mapping" loading="lazy">
+                  <img src="assets/images/StopAngleCalc.PNG" alt="Wheel stop-angle calculation" loading="lazy">
+                  <img src="assets/images/WOFResult.PNG" alt="Wheel of Fortune result handling" loading="lazy">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="subsection-divider">
+        <p class="section-kicker">Client work</p>
+        <h3 class="subsection-title">Shiseido &times; xydrobe</h3>
+      </div>
+
+      <div class="case-grid case-grid-single">
+        <!-- Shiseido: The Essence of Enmei -->
+        <article class="case-study">
+          <div class="case-media">
+            <iframe
+              src="https://player.vimeo.com/video/1027661995?app_id=122963"
+              title="The Essence of Enmei by Shiseido"
+              loading="lazy"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">Multisensory VR brand experience for a global skincare launch</p>
+            <h3>Shiseido: The Essence of Enmei (xydrobe)</h3>
+            <p class="case-overview">
+              Built Niagara VFX and Sequencer-driven cinematic sequences for "The Essence of
+              Enmei," a multisensory VR experience developed for Shiseido and hosted at Macy's.
+              The experience transported guests on a 4D journey to Mount Ibuki, Japan, the source
+              of the Enmei Herb central to Shiseido's Future Solution LX skincare line,
+              synchronized with physical sensory elements (scent, wind) delivered through
+              xydrobe's proprietary hardware pod.
+            </p>
+            <ul class="tag-list">
+              <li>Niagara particle systems</li>
+              <li>Sequencer cinematic authoring</li>
+              <li>Timeline-synced multi-sensory design</li>
+              <li>Third-party hardware/software pipeline</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  Unlike a standalone game experience, this had to work as one layer of a
+                  multi-sensory system — visuals, audio, scent, and wind all needed to stay
+                  precisely synced to a fixed runtime, since the physical sensory hardware fires
+                  on a timeline the guest can't skip or pause. Sequencer handled the authored
+                  timeline precision, while Niagara handled ambient/environmental particle work
+                  that needed to read clearly in a short VR session for a general retail
+                  audience, not a gaming audience.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL PROJECTS -->
+  <section id="personal" class="section section-alt">
+    <div class="wrap">
+      <p class="section-kicker">Self-directed</p>
+      <h2 class="section-title">Personal Projects</h2>
+      <p class="section-intro">Skills-test projects built outside of production work, each with its own repo and documentation.</p>
+
+      <div class="case-grid">
+
+        <!-- ProjectAutomatico -->
+        <article class="case-study">
+          <div class="case-media case-media-placeholder">
+            <a href="https://github.com/LewisRollins/ProjectAutomatico" target="_blank" rel="noopener" class="repo-card">
+              <span class="repo-icon" aria-hidden="true">&#x1F5C2;</span>
+              <span>View on GitHub</span>
+              <span class="repo-sub">LewisRollins/ProjectAutomatico</span>
+            </a>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">Time-trial vehicle demo with a three-tier mission architecture</p>
+            <h3>ProjectAutomatico — Vehicle Interaction &amp; Mission Framework</h3>
+            <p class="case-overview">
+              A self-directed skills-test project: a complete vehicle interaction and mission
+              framework for a time-trial demo. Includes deliberate design decisions around
+              fairness (vehicle repositioning logic) and an event-driven HUD system. Fully
+              documented in the project README with clear architectural reasoning, not just code.
+            </p>
+            <ul class="tag-list">
+              <li>Vehicle physics / interaction</li>
+              <li>Mission / event framework</li>
+              <li>Technical documentation</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  Balancing player fairness against simulation accuracy: when a vehicle needs
+                  repositioning (e.g. after going off-course), a purely physics-accurate reset
+                  can feel punishing. Designed a deliberate compromise system and documented the
+                  reasoning for it, showing design judgment alongside the technical
+                  implementation. Full write-up in the repo README.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 2v2 Custom Networking -->
+        <article class="case-study">
+          <div class="case-media">
+            <iframe
+              src="https://www.youtube.com/embed/Q4XAJ5kw_1A"
+              title="2v2 Custom Networking demo"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-body">
+            <p class="case-eyebrow">Networked multiplayer movement and combat from scratch</p>
+            <h3>Custom Replicated Movement System (2v2)</h3>
+            <p class="case-overview">
+              A 2v2 capture-point shooter built to demonstrate custom multiplayer movement
+              replication end to end. Client-side prediction with server reconciliation, a
+              custom movement component (ground/wall detection via traces, grapple physics,
+              dash with cooldown, double jump), and a modular ability system (projectile,
+              laser, shield) all replicated correctly across clients.
+            </p>
+            <ul class="tag-list">
+              <li>Network replication</li>
+              <li>Client prediction / server reconciliation</li>
+              <li>Modular ability system</li>
+              <li>Capture-point game logic</li>
+            </ul>
+            <details class="breakdown">
+              <summary>Technical breakdown</summary>
+              <div class="breakdown-content">
+                <h4>The technical challenge</h4>
+                <p>
+                  Getting networked movement to feel responsive without desyncing is one of the
+                  harder problems in multiplayer Unreal work. Solved via client-side input
+                  prediction with server-authoritative position reconciliation (clients
+                  interpolate toward server position), multicast-driven visual effects so
+                  non-local clients see correct ability visuals, and server-only damage
+                  authority to prevent cheating.
+                </p>
+                <div class="shot-grid shot-grid-single">
+                  <img src="assets/images/2v2Pic.PNG" alt="2v2 custom networking gameplay" loading="lazy">
+                </div>
+              </div>
+            </details>
+            <p class="case-links">
+              <a href="https://github.com/LewisRollins/CustomReplicatedMovementDemo" target="_blank" rel="noopener">View repo on GitHub &rarr;</a>
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div>
+        <p class="section-kicker">About</p>
+        <h2 class="section-title">Lewis J. Rollins</h2>
+        <p>
+          I'm an Unreal Engine Technical Designer with 7 years of experience building the
+          systems underneath interactive experiences: data-driven architecture, procedural
+          animation, real-time rendering pipelines, and networked multiplayer logic. I'm
+          equally comfortable in C++ and Blueprint, and I care more about whether a system is
+          architected to scale and adapt than whether it looks impressive in a single demo.
+        </p>
+        <p>
+          My background spans full production lifecycles at scale (5+ years shipping features
+          on a live VR platform, across networking, AI, procedural animation, and backend
+          integration), client work spanning brand experiences and product visualisation, and
+          self-directed systems projects in data-driven configurators and physics simulation.
+          That range — games, brand experiences, and real-time product visualisation — means I
+          bring the same rigorous systems thinking wherever the project needs it, whether that's
+          gameplay, training simulation, archviz, or interactive product experiences.
+        </p>
+        <p class="about-meta">
+          Based in Perth, Western Australia. Particularly drawn to simulation and real-time
+          visualisation work.
+        </p>
+      </div>
+      <div class="skills">
+        <h3>Skills &amp; proficiencies</h3>
+        <dl class="skills-list">
+          <div>
+            <dt>C++ &amp; Engine Architecture</dt>
+            <dd>Comfortable navigating and debugging Unreal's C++ codebase (UCLASS/UPROPERTY/UFUNCTION, inheritance, polymorphism, VS/Rider debugging), primarily working Blueprint-first with C++ used for architecture-level extension and understanding engine internals.</dd>
+          </div>
+          <div>
+            <dt>Scripting</dt>
+            <dd>Unreal Blueprints, Lua, Python, actor communication, interfaces, character input, actor components, controllers, physics.</dd>
+          </div>
+          <div>
+            <dt>Animation Programming</dt>
+            <dd>State machines, blend spaces, procedural systems, asset integration.</dd>
+          </div>
+          <div>
+            <dt>AI Programming</dt>
+            <dd>Behaviour trees, AI tasks, blackboards, navigation.</dd>
+          </div>
+          <div>
+            <dt>Networking</dt>
+            <dd>Server/client replication, ownership, authority, RPC, relevancy, session management.</dd>
+          </div>
+          <div>
+            <dt>FX Development</dt>
+            <dd>Niagara and Cascade particle systems, material editor shader programming, dynamic instances and functions.</dd>
+          </div>
+          <div>
+            <dt>Source Control &amp; Build</dt>
+            <dd>Git, Perforce, GitHub, PowerShell automation, plugin integration, source dependencies, .cs build files.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; <span id="year"></span> Lewis J. Rollins</p>
+    <div class="footer-links">
+      <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

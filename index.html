@@ -3,8 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  // Decide, synchronously and before first paint, whether the scroll-scrubbed
+  // intro sequence should run at all. Absence of this class is the safe
+  // fallback: plain static hero, normal document scroll, nothing pinned.
+  try {
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasHash = !!location.hash && location.hash.length > 1;
+    var seen = sessionStorage.getItem('introSeen') === '1';
+    if (!reduced && !hasHash && !seen && window.requestAnimationFrame) {
+      document.documentElement.classList.add('intro-active');
+    }
+  } catch (e) {}
+})();
+</script>
 <title>Lewis J. Rollins — Unreal Engine Technical Designer</title>
-<meta name="description" content="Portfolio of Lewis J. Rollins, Unreal Engine technical designer specialising in procedural animation, gameplay systems, and networked multiplayer.">
+<meta name="description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lewis J. Rollins — Unreal Engine Technical Designer">
+<meta property="og:description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<meta property="og:image" content="https://lewisrollins.github.io/assets/images/HighresScreenshot00005.jpg">
+<meta property="og:url" content="https://lewisrollins.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lewis J. Rollins — Unreal Engine Technical Designer">
+<meta name="twitter:description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<meta name="twitter:image" content="https://lewisrollins.github.io/assets/images/HighresScreenshot00005.jpg">
+
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,6 +45,7 @@
       <a href="#work">Work</a>
       <a href="#personal">Personal Projects</a>
       <a href="#about">About</a>
+      <a href="#contact">Contact</a>
       <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -28,26 +56,79 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section id="top" class="hero">
-    <div class="hero-bg" style="background-image:url('assets/images/HighresScreenshot00005.jpg')"></div>
-    <div class="hero-scrim"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Unreal Engine Technical Designer</p>
-      <h1>Lewis J. Rollins</h1>
-      <p class="hero-lede">
-        Seven years building real-time systems, procedural animation, and networked
-        multiplayer architecture across games, brand experiences, and product visualisation.
-        I turn ambiguous design problems into shipped, replicated, production-grade Unreal
-        Engine features.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#hero-project">See the flagship project</a>
-        <a class="btn btn-ghost" href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+  <!-- HERO (wrapped in a tall scroll region so the hero can pin + scrub the intro) -->
+  <div class="intro-wrapper">
+    <section id="top" class="hero">
+      <div class="hero-bg" style="background-image:url('assets/images/HighresScreenshot00005.jpg')"></div>
+      <div class="hero-scrim"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Unreal Engine Technical Designer</p>
+          <h1>Lewis J. Rollins</h1>
+          <p class="hero-lede">
+            Seven years building real-time systems, procedural animation, and networked
+            multiplayer architecture across games, brand experiences, and product visualisation.
+            I turn ambiguous design problems into shipped, replicated, production-grade Unreal
+            Engine features.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#hero-project">See the flagship project</a>
+            <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
+            <a class="btn btn-ghost" href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="intro-stage" aria-hidden="true">
+          <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- node graph -->
+            <path class="wire" d="M90,156 C120,156 110,76 130,76 L200,76 C230,76 230,110 280,110" />
+
+            <g class="node node-a">
+              <rect x="20" y="140" width="70" height="32" rx="8" />
+              <line class="node-accent" x1="28" y1="150" x2="82" y2="150" />
+              <circle class="node-pin" cx="90" cy="156" r="3.5" />
+            </g>
+            <g class="node node-b">
+              <rect x="130" y="60" width="70" height="32" rx="8" />
+              <line class="node-accent" x1="138" y1="70" x2="192" y2="70" />
+              <circle class="node-pin" cx="130" cy="76" r="3.5" />
+              <circle class="node-pin" cx="200" cy="76" r="3.5" />
+            </g>
+
+            <circle class="pulse" r="3.5" style="offset-path: path('M90,156 C120,156 110,76 130,76 L200,76 C230,76 230,110 280,110');" />
+            <circle class="chest-flash" cx="288" cy="110" r="10" />
+
+            <!-- wireframe robot -->
+            <g class="robot">
+              <ellipse class="shadow" cx="330" cy="186" rx="30" ry="5" />
+
+              <line class="limb arm-left"  x1="313" y1="90"  x2="295" y2="118" />
+              <line class="limb arm-right" x1="347" y1="90"  x2="365" y2="118" />
+              <line class="limb leg-left"  x1="322" y1="137" x2="310" y2="182" />
+              <line class="limb leg-right" x1="338" y1="137" x2="350" y2="182" />
+
+              <circle class="end-dot hand-left"  cx="295" cy="118" r="3" />
+              <circle class="end-dot hand-right" cx="365" cy="118" r="3" />
+              <circle class="end-dot foot-left"  cx="310" cy="182" r="3" />
+              <circle class="end-dot foot-right" cx="350" cy="182" r="3" />
+
+              <rect class="torso" x="313" y="83" width="34" height="54" rx="14" />
+              <circle class="joint shoulder-left"  cx="313" cy="90"  r="4" />
+              <circle class="joint shoulder-right" cx="347" cy="90"  r="4" />
+              <circle class="joint hip-left"        cx="322" cy="137" r="4" />
+              <circle class="joint hip-right"       cx="338" cy="137" r="4" />
+              <circle class="joint input-pin"       cx="313" cy="110" r="3" />
+
+              <rect class="head" x="317" y="55" width="26" height="28" rx="10" />
+              <line class="visor" x1="321" y1="69" x2="339" y2="69" />
+            </g>
+          </svg>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- HERO PROJECT -->
   <section id="hero-project" class="section hero-project">
@@ -55,17 +136,18 @@
       <p class="section-kicker">Flagship project</p>
       <h2 class="case-title-xl">Procedural Walk Cycle &amp; Foot IK System</h2>
       <p class="case-subtitle">Full-body procedural locomotion for a social VR platform</p>
+      <p class="case-hook">Zero animation assets &mdash; every step is calculated at runtime.</p>
 
       <div class="hero-project-media">
         <div class="video-pair">
           <figure>
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/posters/walkcycle-debug.jpg">
               <source src="assets/videos/walkcycle-debug.mp4" type="video/mp4">
             </video>
             <figcaption>Debug view — cycle timing, foot-lock traces, calibration</figcaption>
           </figure>
           <figure>
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/posters/walkcycle-final.jpg">
               <source src="assets/videos/walkcycle-final.mp4" type="video/mp4">
             </video>
             <figcaption>Final in-engine result</figcaption>
@@ -111,7 +193,7 @@
               <img src="assets/images/SplineCalc.PNG" alt="Spline-based cycle timing calculation" loading="lazy">
               <img src="assets/images/LegIK.PNG" alt="Leg IK graph" loading="lazy">
               <img src="assets/images/ARMIK.PNG" alt="Arm IK graph" loading="lazy">
-              <img src="assets/images/StopAngleCalc.PNG" alt="Rotate-around-point stop angle calculation" loading="lazy">
+              <img src="assets/images/FootTraces.PNG" alt="Foot trace debug visualization" loading="lazy">
             </div>
           </div>
         </details>
@@ -124,14 +206,19 @@
     <div class="wrap">
       <p class="section-kicker">Professional work</p>
       <h2 class="section-title">OTHERWORLD</h2>
-      <p class="section-intro">Production feature work on OTHERWORLD, a social VR platform — content-driven backend systems, avatar pipelines, and player-facing minigames.</p>
+      <p class="section-intro">
+        Production feature work on OTHERWORLD, a social VR platform — content-driven backend
+        systems, avatar pipelines, and player-facing minigames. Joined in 2019 running the
+        venue's VR operations, progressed from junior to senior developer across 5+ years,
+        building an experience that reached ~376k unique visitors across four venues.
+      </p>
 
       <div class="case-grid">
 
         <!-- Content-Driven Portal & Lobby System -->
         <article class="case-study">
           <div class="case-media">
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/posters/portal-lobby.jpg">
               <source src="assets/videos/portal-lobby.mp4" type="video/mp4">
             </video>
           </div>
@@ -180,7 +267,7 @@
         <!-- RPM Avatar Loading -->
         <article class="case-study">
           <div class="case-media">
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/posters/rpm-loading.jpg">
               <source src="assets/videos/rpm-loading.mp4" type="video/mp4">
             </video>
           </div>
@@ -227,10 +314,10 @@
         <article class="case-study">
           <div class="case-media">
             <div class="video-filmstrip">
-              <video controls preload="none" playsinline><source src="assets/videos/ghoston-1.mp4" type="video/mp4"></video>
-              <video controls preload="none" playsinline><source src="assets/videos/ghoston-2.mp4" type="video/mp4"></video>
-              <video controls preload="none" playsinline><source src="assets/videos/ghoston-3.mp4" type="video/mp4"></video>
-              <video controls preload="none" playsinline><source src="assets/videos/ghoston-4.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline poster="assets/posters/ghoston-1.jpg"><source src="assets/videos/ghoston-1.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline poster="assets/posters/ghoston-2.jpg"><source src="assets/videos/ghoston-2.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline poster="assets/posters/ghoston-3.jpg"><source src="assets/videos/ghoston-3.mp4" type="video/mp4"></video>
+              <video controls preload="none" playsinline poster="assets/posters/ghoston-4.jpg"><source src="assets/videos/ghoston-4.mp4" type="video/mp4"></video>
             </div>
           </div>
           <div class="case-body">
@@ -275,7 +362,6 @@
 
       <div class="subsection-divider">
         <p class="section-kicker">Client work</p>
-        <h3 class="subsection-title">Shiseido &times; xydrobe</h3>
       </div>
 
       <div class="case-grid case-grid-single">
@@ -427,6 +513,12 @@
         </article>
 
       </div>
+
+      <p class="more-github">
+        More on GitHub:
+        <a href="https://github.com/LewisRollins/BoatPhysicsDemo" target="_blank" rel="noopener">BoatPhysicsDemo</a> &middot;
+        <a href="https://github.com/LewisRollins/SkillTreeSystemTest" target="_blank" rel="noopener">SkillTreeSystemTest</a>
+      </p>
     </div>
   </section>
 
@@ -456,6 +548,7 @@
           Based in Perth, Western Australia. Particularly drawn to simulation and real-time
           visualisation work.
         </p>
+        <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
       </div>
       <div class="skills">
         <h3>Skills &amp; proficiencies</h3>
@@ -493,6 +586,19 @@
     </div>
   </section>
 
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="wrap contact-inner">
+      <p class="section-kicker">Get in touch</p>
+      <h2 class="section-title">Available for contract and full-time work</h2>
+      <p class="section-intro contact-intro">
+        Open to Unreal Engine roles across gameplay, VR/simulation, and real-time product
+        visualisation &mdash; contract or full-time.
+      </p>
+      <a class="btn btn-primary btn-large" href="mailto:lewisjohnrollins@gmail.com">Email me &rarr;</a>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -506,5 +612,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/intro.js"></script>
 </body>
 </html>

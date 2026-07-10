@@ -119,6 +119,10 @@ ul { margin: 0; padding: 0; }
     opacity: 0; visibility: hidden; transform: translateY(16px);
     will-change: opacity, transform;
   }
+
+  /* The background render is part of the reveal too: the landing starts on
+     plain darkness and the world fades in as the intro completes. */
+  html.intro-active .hero-bg { opacity: 0; will-change: opacity; }
 }
 
 /* ---------- Intro stage: portal ring -> pulses -> walking wireframe robot ---------- */

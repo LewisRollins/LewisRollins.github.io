@@ -22,6 +22,7 @@
   var armRight = stage.querySelector('.arm-right');
   var legLeft = stage.querySelector('.leg-left');
   var legRight = stage.querySelector('.leg-right');
+  var heroBg = document.querySelector('.hero-bg');
 
   // The site content the intro "delivers" at the end of the scrub.
   var reveals = [
@@ -129,8 +130,9 @@
     if (armRight) armRight.style.transform = 'rotate(' + (stepAngle * 0.8) + 'deg)';
 
     // Phase 4 (0.84 - 1.0): stage eases out while the actual site content
-    // (lede + CTA row) fades in beneath it — the intro delivers the page.
+    // fades in — the background render arrives first, then the lede and CTAs.
     stage.style.opacity = String(remap(progress, 0.84, 1.0, 1, 0));
+    if (heroBg) heroBg.style.opacity = String(remap(progress, 0.80, 0.96, 0, 1));
     reveals.forEach(function (r) {
       var t = remap(progress, r.start, r.end, 0, 1);
       r.el.style.opacity = String(t);
@@ -164,6 +166,7 @@
       // any inline state the scrub left behind — the static hero must show
       // everything.
       stage.style.opacity = '';
+      if (heroBg) heroBg.style.opacity = '';
       reveals.forEach(function (r) {
         r.el.style.opacity = '';
         r.el.style.visibility = '';

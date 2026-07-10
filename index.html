@@ -66,6 +66,62 @@
         <div class="hero-text">
           <p class="eyebrow">Unreal Engine Technical Designer</p>
           <h1>Lewis J. Rollins</h1>
+        </div>
+
+        <div class="intro-stage" aria-hidden="true">
+          <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- portal ring: two mirrored half-arcs so it draws in from the top, down both sides at once -->
+            <path class="ring ring-right" d="M240,60 A90,90 0 0 1 240,240" />
+            <path class="ring ring-left"  d="M240,60 A90,90 0 0 0 240,240" />
+            <circle class="ring-inner" cx="240" cy="150" r="78" />
+            <circle class="portal-glow" cx="240" cy="150" r="74" />
+
+            <!-- mirrored node graph feeding the portal from both sides -->
+            <path class="wire wire-left"  d="M90,106 C120,106 128,150 150,150" />
+            <path class="wire wire-right" d="M390,106 C360,106 352,150 330,150" />
+            <g class="node node-left">
+              <rect x="20" y="90" width="70" height="32" rx="8" />
+              <line class="node-accent" x1="28" y1="100" x2="82" y2="100" />
+              <circle class="node-pin" cx="90" cy="106" r="3.5" />
+            </g>
+            <g class="node node-right">
+              <rect x="390" y="90" width="70" height="32" rx="8" />
+              <line class="node-accent" x1="398" y1="100" x2="452" y2="100" />
+              <circle class="node-pin" cx="390" cy="106" r="3.5" />
+            </g>
+
+            <circle class="pulse pulse-left"  r="3.5" style="offset-path: path('M90,106 C120,106 128,150 150,150');" />
+            <circle class="pulse pulse-right" r="3.5" style="offset-path: path('M390,106 C360,106 352,150 330,150');" />
+            <circle class="port-flash port-flash-left"  cx="150" cy="150" r="8" />
+            <circle class="port-flash port-flash-right" cx="330" cy="150" r="8" />
+
+            <!-- wireframe robot, centred inside the portal -->
+            <g class="robot">
+              <ellipse class="shadow" cx="240" cy="216" rx="30" ry="5" />
+
+              <line class="limb arm-left"  x1="223" y1="120" x2="205" y2="148" />
+              <line class="limb arm-right" x1="257" y1="120" x2="275" y2="148" />
+              <line class="limb leg-left"  x1="232" y1="167" x2="220" y2="212" />
+              <line class="limb leg-right" x1="248" y1="167" x2="260" y2="212" />
+
+              <circle class="end-dot hand-left"  cx="205" cy="148" r="3" />
+              <circle class="end-dot hand-right" cx="275" cy="148" r="3" />
+              <circle class="end-dot foot-left"  cx="220" cy="212" r="3" />
+              <circle class="end-dot foot-right" cx="260" cy="212" r="3" />
+
+              <rect class="torso" x="223" y="113" width="34" height="54" rx="14" />
+              <circle class="joint shoulder-left"  cx="223" cy="120" r="4" />
+              <circle class="joint shoulder-right" cx="257" cy="120" r="4" />
+              <circle class="joint hip-left"        cx="232" cy="167" r="4" />
+              <circle class="joint hip-right"       cx="248" cy="167" r="4" />
+
+              <rect class="head" x="227" y="85" width="26" height="28" rx="10" />
+              <line class="visor" x1="231" y1="99" x2="249" y2="99" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-reveal">
           <p class="hero-lede">
             Seven years building real-time systems, procedural animation, and networked
             multiplayer architecture across games, brand experiences, and product visualisation.
@@ -78,53 +134,6 @@
             <a class="btn btn-ghost" href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
-        </div>
-
-        <div class="intro-stage" aria-hidden="true">
-          <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
-            <!-- node graph -->
-            <path class="wire" d="M90,156 C120,156 110,76 130,76 L200,76 C230,76 230,110 280,110" />
-
-            <g class="node node-a">
-              <rect x="20" y="140" width="70" height="32" rx="8" />
-              <line class="node-accent" x1="28" y1="150" x2="82" y2="150" />
-              <circle class="node-pin" cx="90" cy="156" r="3.5" />
-            </g>
-            <g class="node node-b">
-              <rect x="130" y="60" width="70" height="32" rx="8" />
-              <line class="node-accent" x1="138" y1="70" x2="192" y2="70" />
-              <circle class="node-pin" cx="130" cy="76" r="3.5" />
-              <circle class="node-pin" cx="200" cy="76" r="3.5" />
-            </g>
-
-            <circle class="pulse" r="3.5" style="offset-path: path('M90,156 C120,156 110,76 130,76 L200,76 C230,76 230,110 280,110');" />
-            <circle class="chest-flash" cx="288" cy="110" r="10" />
-
-            <!-- wireframe robot -->
-            <g class="robot">
-              <ellipse class="shadow" cx="330" cy="186" rx="30" ry="5" />
-
-              <line class="limb arm-left"  x1="313" y1="90"  x2="295" y2="118" />
-              <line class="limb arm-right" x1="347" y1="90"  x2="365" y2="118" />
-              <line class="limb leg-left"  x1="322" y1="137" x2="310" y2="182" />
-              <line class="limb leg-right" x1="338" y1="137" x2="350" y2="182" />
-
-              <circle class="end-dot hand-left"  cx="295" cy="118" r="3" />
-              <circle class="end-dot hand-right" cx="365" cy="118" r="3" />
-              <circle class="end-dot foot-left"  cx="310" cy="182" r="3" />
-              <circle class="end-dot foot-right" cx="350" cy="182" r="3" />
-
-              <rect class="torso" x="313" y="83" width="34" height="54" rx="14" />
-              <circle class="joint shoulder-left"  cx="313" cy="90"  r="4" />
-              <circle class="joint shoulder-right" cx="347" cy="90"  r="4" />
-              <circle class="joint hip-left"        cx="322" cy="137" r="4" />
-              <circle class="joint hip-right"       cx="338" cy="137" r="4" />
-              <circle class="joint input-pin"       cx="313" cy="110" r="3" />
-
-              <rect class="head" x="317" y="55" width="26" height="28" rx="10" />
-              <line class="visor" x1="321" y1="69" x2="339" y2="69" />
-            </g>
-          </svg>
         </div>
       </div>
     </section>

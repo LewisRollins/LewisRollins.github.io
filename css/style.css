@@ -89,49 +89,53 @@ ul { margin: 0; padding: 0; }
 }
 
 /* Scroll-scrubbed intro is opt-in: only when JS confirmed it's safe to run
-   (see the inline <head> script) AND the viewport is wide enough. Absent
-   that, .intro-wrapper/.hero behave like a perfectly normal static hero. */
-@media (min-width: 900px) {
-  html.intro-active .intro-wrapper { height: calc(100vh + 160vh); }
-  html.intro-active .hero {
-    position: sticky; top: 0; height: 100vh; min-height: 100vh;
-  }
+   (see the inline <head> script). Absent that, .intro-wrapper/.hero behave
+   like a perfectly normal static hero. svh where supported so mobile URL
+   bars don't skew the pin; vh declared first as the fallback. */
+html.intro-active .intro-wrapper { height: 260vh; height: calc(100svh + 160vh); }
+html.intro-active .hero {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  min-height: 100vh; min-height: 100svh;
+}
+@media (max-width: 899px) {
+  /* Shortened sequence on mobile: ~one viewport of scroll scrubs the lot. */
+  html.intro-active .intro-wrapper { height: 200vh; height: calc(100svh + 100vh); }
 }
 
 .hero-inner { position: relative; padding-bottom: 72px; padding-top: 72px; width: 100%; }
-@media (min-width: 900px) {
-  /* Intro composition: everything centred and symmetric — name up top,
-     the portal stage in the middle, revealed content beneath it. */
-  html.intro-active .hero-inner {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; gap: 8px; padding-top: 0; padding-bottom: 0; height: 100%;
-  }
-  html.intro-active .hero-lede { margin-left: auto; margin-right: auto; }
-  html.intro-active .hero-cta { justify-content: center; }
-
-  /* Landing state: only the eyebrow + name are visible on load. The lede and
-     CTA row are the *reward* — intro.js fades them in over the last stretch
-     of the scrub, then the pin releases into the page proper.
-     visibility:hidden keeps the links out of the tab order while invisible;
-     intro.js drives both properties inline every frame. */
-  html.intro-active .hero-lede,
-  html.intro-active .hero-cta {
-    opacity: 0; visibility: hidden; transform: translateY(16px);
-    will-change: opacity, transform;
-  }
-
-  /* The background render is part of the reveal too: the landing starts on
-     plain darkness and the world fades in as the intro completes. */
-  html.intro-active .hero-bg { opacity: 0; will-change: opacity; }
+/* Intro composition: everything centred and symmetric — name up top, and a
+   shared "swap" area where the portal stage cross-fades into the revealed
+   lede + CTA row (they occupy the same space, so nothing leaves a gap). */
+html.intro-active .hero-inner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 8px; padding-top: 0; padding-bottom: 0; height: 100%;
 }
+html.intro-active .intro-swap { display: grid; align-items: center; justify-items: center; width: 100%; }
+html.intro-active .intro-swap > * { grid-area: 1 / 1; }
+html.intro-active .hero-lede { margin-left: auto; margin-right: auto; }
+html.intro-active .hero-cta { justify-content: center; }
+
+/* Landing state: only the eyebrow + name are visible on load. The lede and
+   CTA row are the *reward* — intro.js fades them in over the last stretch
+   of the scrub, then the pin releases into the page proper.
+   visibility:hidden keeps the links out of the tab order while invisible;
+   intro.js drives both properties inline every frame. */
+html.intro-active .hero-lede,
+html.intro-active .hero-cta {
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+/* The background render is part of the reveal too: the landing starts on
+   plain darkness and the world fades in as the intro completes. */
+html.intro-active .hero-bg { opacity: 0; will-change: opacity; }
 
 /* ---------- Intro stage: portal ring -> pulses -> walking wireframe robot ---------- */
 .intro-stage { display: none; pointer-events: none; }
-@media (min-width: 900px) {
-  html.intro-active .intro-stage {
-    display: block; width: min(540px, 80vw, 62vh); aspect-ratio: 480 / 300;
-    margin: 0 auto;
-  }
+html.intro-active .intro-stage {
+  display: block; width: min(540px, 84vw, 62vh); aspect-ratio: 480 / 300;
+  margin: 0 auto;
 }
 .intro-stage svg { width: 100%; height: 100%; overflow: visible; display: block; }
 

@@ -52,8 +52,6 @@
   var drawables = []; // rings + wires with measured lengths
   var introDistance = 0;
   var lastProgress = -1;
-  var mq = window.matchMedia('(min-width: 900px)');
-  var active = mq.matches;
 
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function remap(v, inMin, inMax, outMin, outMax) {
@@ -77,7 +75,6 @@
   }
 
   function updateFrame() {
-    if (!active) return;
     var scrollY = window.scrollY || window.pageYOffset;
     var progress = introDistance > 0 ? clamp01(scrollY / introDistance) : 1;
 
@@ -147,7 +144,7 @@
 
   var ticking = false;
   function onScroll() {
-    if (!active || ticking) return;
+    if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       updateFrame();
@@ -155,29 +152,15 @@
     });
   }
 
-  function evaluateActive() {
-    active = mq.matches;
-    if (active) {
-      measure();
-      lastProgress = -1;
-      updateFrame();
-    } else {
-      // Below the breakpoint the CSS hiding rules no longer apply, so clear
-      // any inline state the scrub left behind — the static hero must show
-      // everything.
-      stage.style.opacity = '';
-      if (heroBg) heroBg.style.opacity = '';
-      reveals.forEach(function (r) {
-        r.el.style.opacity = '';
-        r.el.style.visibility = '';
-        r.el.style.transform = '';
-      });
-    }
+  // Re-measure on resize (covers rotation and mobile URL-bar show/hide).
+  function onResize() {
+    measure();
+    lastProgress = -1;
+    updateFrame();
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', evaluateActive);
-  if (mq.addEventListener) mq.addEventListener('change', evaluateActive);
+  window.addEventListener('resize', onResize);
 
-  evaluateActive();
+  onResize();
 })();

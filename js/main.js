@@ -14,3 +14,11 @@ document.querySelectorAll('.main-nav a').forEach(link => {
     toggle.setAttribute('aria-expanded', 'false');
   });
 });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && headerInner.classList.contains('nav-open')) {
+    headerInner.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  }
+});

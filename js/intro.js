@@ -1,164 +1,113 @@
-(function () {
-  var html = document.documentElement;
-  // The <head> inline script already decided whether this is safe to run
-  // (reduced-motion, deep-link, explicit request, and rAF support are all
-  // handled there). If the class isn't present, do nothing at all.
-  if (!html.classList.contains('intro-active')) return;
-
-  var wrapper = document.querySelector('.intro-wrapper');
-  var stage = document.querySelector('.intro-stage');
-  if (!wrapper || !stage || !wrapper.contains(stage)) return;
-
-  // Everything is mirrored around the portal's vertical axis, so most
-  // elements come in symmetric pairs driven by the same values.
-  var rings = [stage.querySelector('.ring-left'), stage.querySelector('.ring-right')].filter(Boolean);
-  var wires = [stage.querySelector('.wire-left'), stage.querySelector('.wire-right')].filter(Boolean);
-  var pulses = [stage.querySelector('.pulse-left'), stage.querySelector('.pulse-right')].filter(Boolean);
-  var portFlashes = [stage.querySelector('.port-flash-left'), stage.querySelector('.port-flash-right')].filter(Boolean);
-  var nodes = [stage.querySelector('.node-left'), stage.querySelector('.node-right')].filter(Boolean);
-  var ringInner = stage.querySelector('.ring-inner');
-  var portalGlow = stage.querySelector('.portal-glow');
-  var armLeft = stage.querySelector('.arm-left');
-  var armRight = stage.querySelector('.arm-right');
-  var legLeft = stage.querySelector('.leg-left');
-  var legRight = stage.querySelector('.leg-right');
-  var heroBg = document.querySelector('.hero-bg');
-
-  // The site content the intro "delivers" at the end of the scrub.
-  var reveals = [
-    { el: document.querySelector('.hero-lede'), start: 0.84, end: 0.94 },
-    { el: document.querySelector('.location'), start: 0.85, end: 0.95 },
-    { el: document.querySelector('.hero-cta'), start: 0.87, end: 0.98 }
-  ].filter(function (r) { return r.el; });
-
-  var assemblyParts = [
-    { el: stage.querySelector('.head'), start: 0.520, end: 0.565 },
-    { el: stage.querySelector('.visor'), start: 0.528, end: 0.573 },
-    { el: stage.querySelector('.torso'), start: 0.532, end: 0.577 },
-    { el: stage.querySelector('.shoulder-left'), start: 0.544, end: 0.589 },
-    { el: stage.querySelector('.shoulder-right'), start: 0.544, end: 0.589 },
-    { el: stage.querySelector('.hip-left'), start: 0.548, end: 0.593 },
-    { el: stage.querySelector('.hip-right'), start: 0.548, end: 0.593 },
-    { el: armLeft, start: 0.556, end: 0.601 },
-    { el: armRight, start: 0.556, end: 0.601 },
-    { el: stage.querySelector('.hand-left'), start: 0.560, end: 0.605 },
-    { el: stage.querySelector('.hand-right'), start: 0.560, end: 0.605 },
-    { el: legLeft, start: 0.568, end: 0.613 },
-    { el: legRight, start: 0.568, end: 0.613 },
-    { el: stage.querySelector('.foot-left'), start: 0.572, end: 0.617 },
-    { el: stage.querySelector('.foot-right'), start: 0.572, end: 0.617 },
-    { el: stage.querySelector('.shadow'), start: 0.585, end: 0.630 }
-  ].filter(function (p) { return p.el; });
-
-  var drawables = []; // rings + wires with measured lengths
-  var introDistance = 0;
-  var lastProgress = -1;
-
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function remap(v, inMin, inMax, outMin, outMax) {
-    var t = clamp01((v - inMin) / (inMax - inMin));
-    return outMin + t * (outMax - outMin);
+// A drawn gait study. Each leg solves a two-segment chain from hip to ankle.
+(() => {
+  const study = document.querySelector('.study');
+  const canvas = study.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  study.hidden = false;
+  const slider = study.querySelector('input');
+  const play = study.querySelector('button');
+  const frame = study.querySelector('output');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = Math.PI * 2;
+  let phase = .05, playing = !reduce.matches, visible = false, id, last;
+  function line(x,y,X,Y) {
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(X,Y); ctx.stroke();
   }
-
-  function measure() {
-    drawables = [];
-    rings.forEach(function (el) {
-      var len = el.getTotalLength();
-      el.style.strokeDasharray = String(len);
-      drawables.push({ el: el, len: len, start: 0.0, end: 0.20 });
-    });
-    wires.forEach(function (el) {
-      var len = el.getTotalLength();
-      el.style.strokeDasharray = String(len);
-      drawables.push({ el: el, len: len, start: 0.12, end: 0.26 });
-    });
-    introDistance = wrapper.offsetHeight - window.innerHeight;
-  }
-
-  function updateFrame() {
-    var scrollY = window.scrollY || window.pageYOffset;
-    var progress = introDistance > 0 ? clamp01(scrollY / introDistance) : 1;
-
-    if (Math.abs(progress - lastProgress) < 0.001) return;
-    lastProgress = progress;
-
-    // Phase 1 (0 - 0.26): the portal ring draws down both sides at once,
-    // the two side nodes fade in, then their wires draw toward the ring.
-    drawables.forEach(function (d) {
-      var t = remap(progress, d.start, d.end, 0, 1);
-      d.el.style.strokeDashoffset = String(d.len * (1 - t));
-    });
-    nodes.forEach(function (n) {
-      n.style.opacity = String(remap(progress, 0.04, 0.16, 0, 1));
-    });
-
-    // Phase 2 (0.26 - 0.48): mirrored pulses travel both wires into the portal.
-    var pulseOpacity = 0;
-    if (progress > 0.26 && progress < 0.48) {
-      pulseOpacity = Math.min(remap(progress, 0.26, 0.28, 0, 1), remap(progress, 0.46, 0.48, 1, 0));
+  // Revolve a radius profile along the bone. Cross-sections and longitudinal
+  // contours give the figure its engraved appearance.
+  function form(x,y,X,Y,radii,tilt=.3) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(Math.atan2(Y-y,X-x)-Math.PI/2);
+    const length = Math.hypot(X-x,Y-y);
+    const n = Math.ceil(length/3);
+    const rings = [];
+    for (let i=0;i<=n;i++) {
+      const q = i/n*(radii.length-1), j=Math.floor(q);
+      const r = radii[j]+((radii[j+1]??radii[j])-radii[j])*(q-j);
+      rings.push([r,length*i/n]);
     }
-    pulses.forEach(function (p) {
-      p.style.opacity = String(pulseOpacity);
-      p.style.offsetDistance = remap(progress, 0.26, 0.48, 0, 100) + '%';
-    });
-
-    // Both ports flash as the pulses plug into the ring.
-    var flash = Math.max(0, 1 - Math.abs(progress - 0.47) / 0.03);
-    portFlashes.forEach(function (f) {
-      f.style.opacity = String(flash * 0.9);
-      f.style.transform = 'scale(' + (1 + flash * 0.8) + ')';
-    });
-
-    // Portal ignition (0.46 - 0.56): the glow disc and inner ring wake up.
-    if (portalGlow) portalGlow.style.opacity = String(remap(progress, 0.46, 0.56, 0, 0.12));
-    if (ringInner) ringInner.style.opacity = String(remap(progress, 0.46, 0.56, 0, 0.35));
-
-    // Phase 3 (0.52 - 0.63): robot materialises inside the ring, staggered.
-    assemblyParts.forEach(function (part) {
-      part.el.style.opacity = String(remap(progress, part.start, part.end, 0, 1));
-    });
-
-    // Phase 3b (0.66 - 0.84): a couple of walk-cycle steps, ramping in and back out.
-    var walkLocal = remap(progress, 0.66, 0.84, 0, 1);
-    var envelope = Math.sin(Math.min(walkLocal, 1) * Math.PI);
-    var stepAngle = Math.sin(walkLocal * Math.PI * 4) * 18 * envelope;
-    if (legLeft) legLeft.style.transform = 'rotate(' + stepAngle + 'deg)';
-    if (legRight) legRight.style.transform = 'rotate(' + (-stepAngle) + 'deg)';
-    if (armLeft) armLeft.style.transform = 'rotate(' + (-stepAngle * 0.8) + 'deg)';
-    if (armRight) armRight.style.transform = 'rotate(' + (stepAngle * 0.8) + 'deg)';
-
-    // Phase 4 (0.84 - 1.0): stage eases out while the actual site content
-    // fades in — the background render arrives first, then the lede and CTAs.
-    stage.style.opacity = String(remap(progress, 0.84, 1.0, 1, 0));
-    if (heroBg) heroBg.style.opacity = String(remap(progress, 0.80, 0.96, 0, 1));
-    reveals.forEach(function (r) {
-      var t = remap(progress, r.start, r.end, 0, 1);
-      r.el.style.opacity = String(t);
-      r.el.style.visibility = t > 0.01 ? 'visible' : 'hidden';
-      r.el.style.transform = 'translateY(' + (16 * (1 - t)) + 'px)';
-    });
-
+    ctx.beginPath();
+    for (const [r,h] of rings) ctx.lineTo(r,h);
+    for (let i=n;i>=0;i--) ctx.lineTo(-rings[i][0],rings[i][1]);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    for(const [r,h] of rings) {
+      ctx.moveTo(r,h);ctx.ellipse(0,h,r,r*tilt,0,0,tau);
+    }
+    for(let a=1;a<12;a++) {
+      const angle=a*Math.PI/12;
+      ctx.moveTo(rings[0][0]*Math.cos(angle),0);
+      for(const [r,h] of rings) ctx.lineTo(r*Math.cos(angle),h+tilt*r*Math.sin(angle));
+    }
+    ctx.stroke();ctx.restore();
   }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      updateFrame();
-      ticking = false;
-    });
+  function pose(x,t,ink,alpha,solid) {
+    ctx.save();ctx.translate(x,0);
+    ctx.globalAlpha=alpha;ctx.strokeStyle=ink;ctx.lineWidth=solid ? .83 : .53;
+    ctx.fillStyle=solid?'#f5efde':'transparent';
+    const hipY=238+5*Math.cos(2*t), shoulderY=hipY-111;
+    function leg(side) {
+      const u=((t/tau+side*.5)%1+1)%1;
+      const swing=Math.max(0,(u-.55)/.45);
+      const ax=u<.55?77-154*u/.55:-77*Math.cos(swing*Math.PI);
+      const ay=419-48*Math.sin(swing*Math.PI);
+      const hx=side?7:-7, dx=ax-hx,dy=ay-hipY;
+      const d=Math.hypot(dx,dy), bend=Math.sqrt(Math.max(0,101*101-d*d/4));
+      const kx=hx+dx/2+dy/d*bend,ky=hipY+dy/2-dx/d*bend;
+      form(hx,hipY-8,kx,ky,[17,26,24,20,16,12,12],.23);
+      form(kx,ky,ax,ay,[11,14,16,13,10,7,7],.33);
+      form(ax-8,ay+5,ax+37,ay+9+19*Math.sin(swing*tau)*Math.sin(swing*Math.PI),[5,12,10,7,6,3],.28);
+    }
+    function arm(side) {
+      const a=(side ? -1 : 1)*Math.cos(t);
+      const sx=17+(side?10:-10),ex=sx-12-42*a,ey=shoulderY+Math.sqrt(76**2-(ex-sx)**2);
+      const wx=ex+24-32*a,wy=ey+Math.sqrt(68**2-(wx-ex)**2);
+      form(sx,shoulderY-8,ex,ey,[10,16,15,13,11,9],.26);
+      form(ex,ey,wx,wy,[8,12,11,9,6,5],.3);
+      form(wx,wy,wx+6-6*a,wy+26,[5,8,7,4,1],.3);
+    }
+    leg(1);arm(1);
+    form(16,shoulderY+4,25,shoulderY-30,[15,13,12,13]);
+    form(18,shoulderY-10,-1,hipY+13,[15,30,36,34,30,26,25,28,31,27,16],.24);
+    form(24,shoulderY-71,31,shoulderY-15,[3,16,21,23,22,20,17,14,8],.25);
+    leg(0);arm(0);
+    ctx.restore();
   }
-
-  // Re-measure on resize (covers rotation and mobile URL-bar show/hide).
-  function onResize() {
-    measure();
-    lastProgress = -1;
-    updateFrame();
+  function draw() {
+    ctx.clearRect(0,0,720,500);
+    ctx.strokeStyle='#89642c55';ctx.lineWidth=.75;
+    line(35,435,702,435);
+    for(let x=55;x<700;x+=10) line(x,435,x,435+(x%50===5?9:3));
+    ctx.setLineDash([3,6]);line(60,240,690,240);line(495,16,495,457);ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(405,239,211,0,tau);ctx.stroke();
+    const t=phase*tau;
+    for(let j=5;j>0;j--) pose(495-70*j,t-j*.86,'#96621d',.055+.042*(5-j),false);
+    pose(495,t,'#2c2a21',1,true);
+    slider.value=Math.floor(phase*100);
+    frame.value=slider.value.padStart(2,'0');
   }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onResize);
-
-  onResize();
+  function tick(now) {
+    if(last) phase=(phase+Math.min(now-last,80)/2400)%1;
+    last=now;draw();id=requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(id);last=0;
+    play.textContent=playing?'Pause':'Play';
+    play.setAttribute('aria-label',play.textContent+' walk cycle');
+    if(visible && playing && !document.hidden) id=requestAnimationFrame(tick);
+    else draw();
+  }
+  play.onclick=()=>{playing=!playing;sync()};
+  slider.oninput=()=>{phase=Number(slider.value)/100;playing=false;sync()};
+  reduce.addEventListener('change',()=>{if(reduce.matches){playing=false;sync()}});
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(study);
+  new ResizeObserver(()=>{
+    const scale=Math.min(2,Math.max(1,canvas.clientWidth*devicePixelRatio/720));
+    canvas.width=Math.round(720*scale);canvas.height=Math.round(500*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);draw();
+  }).observe(study);
+  sync();
 })();

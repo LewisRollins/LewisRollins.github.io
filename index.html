@@ -3,33 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>
-(function () {
-  // Decide, synchronously and before first paint, whether the scroll-scrubbed
-  // intro sequence should run at all. Absence of this class is the safe
-  // fallback: plain static hero, normal document scroll, nothing pinned.
-  try {
-    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var hasHash = !!location.hash && location.hash.length > 1;
-    var requested = new URLSearchParams(location.search).has('intro');
-    if (!reduced && !hasHash && requested && window.requestAnimationFrame) {
-      document.documentElement.classList.add('intro-active');
-    }
-  } catch (e) {}
-})();
-</script>
+<meta name="theme-color" content="#f8f6ef">
 <title>Lewis J. Rollins — Unreal Engine Technical Designer</title>
-<meta name="description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<meta name="description" content="Lewis J. Rollins, Senior Unreal Engine Technical Designer in Perth. Explore procedural animation, multiplayer gameplay and VR projects with videos and source code.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lewis J. Rollins — Unreal Engine Technical Designer">
-<meta property="og:description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<meta property="og:description" content="Lewis J. Rollins, Senior Unreal Engine Technical Designer in Perth. Explore procedural animation, multiplayer gameplay and VR projects with videos and source code.">
 <meta property="og:image" content="https://lewisrollins.github.io/assets/images/HighresScreenshot00005.jpg">
 <meta property="og:url" content="https://lewisrollins.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lewis J. Rollins — Unreal Engine Technical Designer">
-<meta name="twitter:description" content="Unreal Engine Technical Designer with 7 years building real-time systems, procedural animation, and networked multiplayer across games, brand experiences, and product visualisation.">
+<meta name="twitter:description" content="Lewis J. Rollins, Senior Unreal Engine Technical Designer in Perth. Explore procedural animation, multiplayer gameplay and VR projects with videos and source code.">
 <meta name="twitter:image" content="https://lewisrollins.github.io/assets/images/HighresScreenshot00005.jpg">
 
 <link rel="stylesheet" href="css/style.css">
@@ -40,107 +26,46 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#top">LJR</a>
-    <nav id="navigation" class="main-nav" aria-label="Primary">
-      <a href="#hero-project">Work</a>
-      <a href="#personal">Personal Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
-      <a href="assets/docs/Lewis_Rollins_CV.pdf" class="cv-link">View CV</a>
-    </nav>
+    <a class="logo" href="#top" aria-label="Lewis J. Rollins, home"><img src="favicon.svg" width="38" height="38" alt="">Lewis J. Rollins</a>
     <button class="nav-toggle" aria-controls="navigation" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+    <nav id="navigation" class="main-nav" aria-label="Primary">
+      <a href="#hero-project">Work</a>
+      <a href="#personal">Personal work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+      <a href="assets/docs/Lewis_Rollins_CV.pdf" class="cv-link">View CV ↗</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO (wrapped in a tall scroll region so the hero can pin + scrub the intro) -->
-  <div class="intro-wrapper">
-    <section id="top" class="hero">
-      <div class="hero-bg" style="background-image:url('assets/images/HighresScreenshot00005.jpg')"></div>
-      <div class="hero-scrim"></div>
-
-      <div class="wrap hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Unreal Engine Technical Designer</p>
-          <h1>Lewis J. Rollins</h1>
+  <section id="top" class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Senior Unreal Engine Technical Designer</p>
+        <h1>Lewis J. <br>Rollins</h1>
+        <p class="hero-lede">I build gameplay and animation systems in Unreal Engine. At OTHERWORLD, I led a team shipping multiplayer experiences across four VR venues.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#hero-project">Selected work <span>↓</span></a>
+          <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
         </div>
-
-        <div class="intro-swap">
-        <div class="intro-stage" aria-hidden="true">
-          <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-            <!-- portal ring: two mirrored half-arcs so it draws in from the top, down both sides at once -->
-            <path class="ring ring-right" d="M240,60 A90,90 0 0 1 240,240" />
-            <path class="ring ring-left"  d="M240,60 A90,90 0 0 0 240,240" />
-            <circle class="ring-inner" cx="240" cy="150" r="78" />
-            <circle class="portal-glow" cx="240" cy="150" r="74" />
-
-            <!-- mirrored node graph feeding the portal from both sides -->
-            <path class="wire wire-left"  d="M90,106 C120,106 128,150 150,150" />
-            <path class="wire wire-right" d="M390,106 C360,106 352,150 330,150" />
-            <g class="node node-left">
-              <rect x="20" y="90" width="70" height="32" rx="8" />
-              <line class="node-accent" x1="28" y1="100" x2="82" y2="100" />
-              <circle class="node-pin" cx="90" cy="106" r="3.5" />
-            </g>
-            <g class="node node-right">
-              <rect x="390" y="90" width="70" height="32" rx="8" />
-              <line class="node-accent" x1="398" y1="100" x2="452" y2="100" />
-              <circle class="node-pin" cx="390" cy="106" r="3.5" />
-            </g>
-
-            <circle class="pulse pulse-left"  r="3.5" style="offset-path: path('M90,106 C120,106 128,150 150,150');" />
-            <circle class="pulse pulse-right" r="3.5" style="offset-path: path('M390,106 C360,106 352,150 330,150');" />
-            <circle class="port-flash port-flash-left"  cx="150" cy="150" r="8" />
-            <circle class="port-flash port-flash-right" cx="330" cy="150" r="8" />
-
-            <!-- wireframe robot, centred inside the portal -->
-            <g class="robot">
-              <ellipse class="shadow" cx="240" cy="216" rx="30" ry="5" />
-
-              <line class="limb arm-left"  x1="223" y1="120" x2="205" y2="148" />
-              <line class="limb arm-right" x1="257" y1="120" x2="275" y2="148" />
-              <line class="limb leg-left"  x1="232" y1="167" x2="220" y2="212" />
-              <line class="limb leg-right" x1="248" y1="167" x2="260" y2="212" />
-
-              <circle class="end-dot hand-left"  cx="205" cy="148" r="3" />
-              <circle class="end-dot hand-right" cx="275" cy="148" r="3" />
-              <circle class="end-dot foot-left"  cx="220" cy="212" r="3" />
-              <circle class="end-dot foot-right" cx="260" cy="212" r="3" />
-
-              <rect class="torso" x="223" y="113" width="34" height="54" rx="14" />
-              <circle class="joint shoulder-left"  cx="223" cy="120" r="4" />
-              <circle class="joint shoulder-right" cx="257" cy="120" r="4" />
-              <circle class="joint hip-left"        cx="232" cy="167" r="4" />
-              <circle class="joint hip-right"       cx="248" cy="167" r="4" />
-
-              <rect class="head" x="227" y="85" width="26" height="28" rx="10" />
-              <line class="visor" x1="231" y1="99" x2="249" y2="99" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="hero-reveal">
-          <p class="hero-lede">
-            I build gameplay and animation systems in Unreal Engine. Over seven years,
-            I’ve worked on everything from keeping VR avatars’ feet planted during turns
-            to synchronising player movement across a network.
-          </p>
-          <p class="location">Perth, Western Australia · Open to full-time and contract roles</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#hero-project">View selected work ↓</a>
-            <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
-            <a class="btn btn-ghost" href="mailto:lewisjohnrollins@gmail.com">Email me</a>
-            <a href="?intro" class="play-intro">Explore animated intro</a>
-          </div>
-        </div>
-        </div><!-- /.intro-swap -->
+        <p class="location">Perth, Australia &nbsp; / &nbsp; Full-time &amp; contract</p>
       </div>
-    </section>
-  </div>
+      <figure class="study" hidden>
+        <canvas width="720" height="500" aria-label="Animated side view of a walking figure, with earlier poses traced behind it"></canvas>
+        <figcaption>
+          <button type="button" id="play">Play</button>
+          <label for="phase">Walk cycle</label>
+          <input type="range" id="phase" min="0" max="99" value="5" aria-label="Walk cycle frame">
+          <output for="phase" aria-live="off">05</output>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- HERO PROJECT -->
   <section id="hero-project" class="section hero-project">
@@ -151,10 +76,9 @@
         <a href="#cinematics"><span>03 / VFX</span>Shiseido</a>
         <a href="#movement"><span>04 / Multiplayer</span>Movement prediction</a>
       </nav>
-      <p id="animation" class="section-kicker">Featured project · Control Rig</p>
-      <h2 class="case-title-xl">Procedural Walk Cycle &amp; Foot IK System</h2>
-      <p class="case-subtitle">Full-body procedural locomotion for a social VR platform</p>
-      <p class="case-hook">Zero animation assets &mdash; every step is calculated at runtime.</p>
+      <p id="animation" class="section-kicker">OTHERWORLD &nbsp; / &nbsp; Control Rig</p>
+      <h2 class="case-title-xl">Procedural locomotion</h2>
+      <p class="case-subtitle">Every step is calculated at runtime, without animation clips.</p>
 
       <div class="hero-project-media">
         <div class="video-pair">
@@ -190,7 +114,7 @@
         </ul>
 
         <details class="breakdown">
-          <summary aria-label="Technical breakdown for Procedural Walk Cycle &amp; Foot IK System">Technical breakdown</summary>
+          <summary aria-label="Technical breakdown for Procedural locomotion">Technical breakdown</summary>
           <div class="breakdown-content">
             <h3>The technical challenge</h3>
             <p>
@@ -202,13 +126,13 @@
               than the character's root.
             </p>
             <div class="shot-grid">
-              <img src="assets/images/ProceduralRig.PNG" alt="Procedural rig setup" loading="lazy">
-              <img src="assets/images/FootPlacement.PNG" alt="Foot placement calculation" loading="lazy">
-              <img src="assets/images/FootPlacement2.PNG" alt="Foot placement calculation, alternate view" loading="lazy">
-              <img src="assets/images/SplineCalc.PNG" alt="Spline-based cycle timing calculation" loading="lazy">
-              <img src="assets/images/LegIK.PNG" alt="Leg IK graph" loading="lazy">
-              <img src="assets/images/ARMIK.PNG" alt="Arm IK graph" loading="lazy">
-              <img src="assets/images/FootTraces.PNG" alt="Foot trace debug visualization" loading="lazy">
+              <a href="assets/images/ProceduralRig.PNG" target="_blank" rel="noopener"><img src="assets/images/ProceduralRig.PNG" alt="Procedural rig setup" loading="lazy"></a>
+              <a href="assets/images/FootPlacement.PNG" target="_blank" rel="noopener"><img src="assets/images/FootPlacement.PNG" alt="Foot placement calculation" loading="lazy"></a>
+              <a href="assets/images/FootPlacement2.PNG" target="_blank" rel="noopener"><img src="assets/images/FootPlacement2.PNG" alt="Foot placement calculation, alternate view" loading="lazy"></a>
+              <a href="assets/images/SplineCalc.PNG" target="_blank" rel="noopener"><img src="assets/images/SplineCalc.PNG" alt="Spline-based cycle timing calculation" loading="lazy"></a>
+              <a href="assets/images/LegIK.PNG" target="_blank" rel="noopener"><img src="assets/images/LegIK.PNG" alt="Leg IK graph" loading="lazy"></a>
+              <a href="assets/images/ARMIK.PNG" target="_blank" rel="noopener"><img src="assets/images/ARMIK.PNG" alt="Arm IK graph" loading="lazy"></a>
+              <a href="assets/images/FootTraces.PNG" target="_blank" rel="noopener"><img src="assets/images/FootTraces.PNG" alt="Foot trace debug visualization" loading="lazy"></a>
             </div>
           </div>
         </details>
@@ -237,15 +161,9 @@
             </video>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">JSON-driven real-time experience generation and lobby architecture</p>
-            <h3>Content-Driven Portal &amp; Lobby System</h3>
-            <p class="case-overview">
-              Designed and built the system that generates the entire experience-selection
-              interface from live backend data rather than hardcoded menus. Portals for
-              available games/experiences spawn dynamically from a JSON payload, with distinct
-              rules for lobby portals, team-select rooms, and "first portal" placement — plus
-              automatic friend-join portals when a player's friend is already in session.
-            </p>
+            <p class="case-eyebrow">Live multiplayer / JSON</p>
+            <h3>Lobby portals</h3>
+            <p class="case-overview">I built a lobby that reads the live game list and places portals automatically. If a friend is already playing, the lobby gives you a direct way into their session.</p>
             <ul class="tag-list">
               <li>JSON / data-driven design</li>
               <li>Real-time backend integration</li>
@@ -266,12 +184,12 @@
                   portal-type branching, and JSON subscription so the lobby list can update live.
                 </p>
                 <div class="shot-grid">
-                  <img src="assets/images/PortalLoadStruct.PNG" alt="Portal data struct loading" loading="lazy">
-                  <img src="assets/images/GenLobbyPortals.PNG" alt="Lobby portal generation logic" loading="lazy">
-                  <img src="assets/images/PortalGen2.PNG" alt="Portal generation, alternate view" loading="lazy">
-                  <img src="assets/images/PortalLobbySubscription.PNG" alt="Lobby subscription logic" loading="lazy">
-                  <img src="assets/images/PortalRecieveLobby.PNG" alt="Receiving lobby data" loading="lazy">
-                  <img src="assets/images/GameStateRepArray.PNG" alt="Replicated game state array" loading="lazy">
+                  <a href="assets/images/PortalLoadStruct.PNG" target="_blank" rel="noopener"><img src="assets/images/PortalLoadStruct.PNG" alt="Portal data struct loading" loading="lazy"></a>
+                  <a href="assets/images/GenLobbyPortals.PNG" target="_blank" rel="noopener"><img src="assets/images/GenLobbyPortals.PNG" alt="Lobby portal generation logic" loading="lazy"></a>
+                  <a href="assets/images/PortalGen2.PNG" target="_blank" rel="noopener"><img src="assets/images/PortalGen2.PNG" alt="Portal generation, alternate view" loading="lazy"></a>
+                  <a href="assets/images/PortalLobbySubscription.PNG" target="_blank" rel="noopener"><img src="assets/images/PortalLobbySubscription.PNG" alt="Lobby subscription logic" loading="lazy"></a>
+                  <a href="assets/images/PortalRecieveLobby.PNG" target="_blank" rel="noopener"><img src="assets/images/PortalRecieveLobby.PNG" alt="Receiving lobby data" loading="lazy"></a>
+                  <a href="assets/images/GameStateRepArray.PNG" target="_blank" rel="noopener"><img src="assets/images/GameStateRepArray.PNG" alt="Replicated game state array" loading="lazy"></a>
                 </div>
               </div>
             </details>
@@ -286,16 +204,9 @@
             </video>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">Solving production lag with a custom async loading queue</p>
-            <h3>Ready Player Me Avatar Loading Pipeline</h3>
-            <p class="case-overview">
-              The original avatar system caused noticeable lag as players joined, since all
-              avatars loaded synchronously. Rebuilt the pipeline around Ready Player Me with a
-              custom async queue (working around limitations in the official RPM plugin), using
-              the GLTF plugin's underlying functions directly. Avatars now load one at a time
-              with duplicate-request checking, failure handling, and full mesh post-processing
-              once each avatar completes.
-            </p>
+            <p class="case-eyebrow">Ready Player Me / glTF</p>
+            <h3>Loading 20 avatars at once</h3>
+            <p class="case-overview">When a group joined together, loading their avatars could freeze the session. I replaced synchronous loading with a queue that processes one mesh at a time while everyone keeps playing.</p>
             <ul class="tag-list">
               <li>Async / queue architecture</li>
               <li>Third-party plugin extension</li>
@@ -314,10 +225,10 @@
                   smoothly instead of freezing the session.
                 </p>
                 <div class="shot-grid">
-                  <img src="assets/images/LoadQ.PNG" alt="Avatar load queue logic" loading="lazy">
-                  <img src="assets/images/LoadQ2.PNG" alt="Avatar load queue, alternate view" loading="lazy">
-                  <img src="assets/images/RPMLoad2.PNG" alt="RPM avatar load handling" loading="lazy">
-                  <img src="assets/images/LoaderLoadStack.PNG" alt="Loader stack management" loading="lazy">
+                  <a href="assets/images/LoadQ.PNG" target="_blank" rel="noopener"><img src="assets/images/LoadQ.PNG" alt="Avatar load queue logic" loading="lazy"></a>
+                  <a href="assets/images/LoadQ2.PNG" target="_blank" rel="noopener"><img src="assets/images/LoadQ2.PNG" alt="Avatar load queue, alternate view" loading="lazy"></a>
+                  <a href="assets/images/RPMLoad2.PNG" target="_blank" rel="noopener"><img src="assets/images/RPMLoad2.PNG" alt="RPM avatar load handling" loading="lazy"></a>
+                  <a href="assets/images/LoaderLoadStack.PNG" target="_blank" rel="noopener"><img src="assets/images/LoaderLoadStack.PNG" alt="Loader stack management" loading="lazy"></a>
                 </div>
               </div>
             </details>
@@ -335,14 +246,9 @@
             </div>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">Physics-based minigames with replicated reward systems</p>
-            <h3>Ghoston Gala — Archery Range &amp; Wheel of Fortune</h3>
-            <p class="case-overview">
-              Built two flagship attractions for a themed content update: a physics-based
-              archery range with realistic arrow flight/impact and responsive scoring, and a
-              Wheel of Fortune with true spinning physics, a reel-mapped reward system, and
-              server-replicated results so all clients see the same outcome fairly.
-            </p>
+            <p class="case-eyebrow">Ghoston Gala / Physics</p>
+            <h3>Archery and the prize wheel</h3>
+            <p class="case-overview">I built an archery range that scores arrows on impact and a prize wheel that slows to a natural stop. Every player sees the same winning segment, because the server chooses the outcome.</p>
             <ul class="tag-list">
               <li>Physics simulation</li>
               <li>Replicated randomness / fairness</li>
@@ -362,10 +268,10 @@
                   server-determined outcome for every connected client.
                 </p>
                 <div class="shot-grid">
-                  <img src="assets/images/ArcheryHit.PNG" alt="Archery hit detection" loading="lazy">
-                  <img src="assets/images/ReelMapWOF.PNG" alt="Wheel of Fortune reel mapping" loading="lazy">
-                  <img src="assets/images/StopAngleCalc.PNG" alt="Wheel stop-angle calculation" loading="lazy">
-                  <img src="assets/images/WOFResult.PNG" alt="Wheel of Fortune result handling" loading="lazy">
+                  <a href="assets/images/ArcheryHit.PNG" target="_blank" rel="noopener"><img src="assets/images/ArcheryHit.PNG" alt="Archery hit detection" loading="lazy"></a>
+                  <a href="assets/images/ReelMapWOF.PNG" target="_blank" rel="noopener"><img src="assets/images/ReelMapWOF.PNG" alt="Wheel of Fortune reel mapping" loading="lazy"></a>
+                  <a href="assets/images/StopAngleCalc.PNG" target="_blank" rel="noopener"><img src="assets/images/StopAngleCalc.PNG" alt="Wheel stop-angle calculation" loading="lazy"></a>
+                  <a href="assets/images/WOFResult.PNG" target="_blank" rel="noopener"><img src="assets/images/WOFResult.PNG" alt="Wheel of Fortune result handling" loading="lazy"></a>
                 </div>
               </div>
             </details>
@@ -391,16 +297,9 @@
             </iframe>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">Multisensory VR brand experience for a global skincare launch</p>
-            <h3>Shiseido: The Essence of Enmei (xydrobe)</h3>
-            <p class="case-overview">
-              Built Niagara VFX and Sequencer-driven cinematic sequences for "The Essence of
-              Enmei," a multisensory VR experience developed for Shiseido and hosted at Macy's.
-              The experience transported guests on a 4D journey to Mount Ibuki, Japan, the source
-              of the Enmei Herb central to Shiseido's Future Solution LX skincare line,
-              synchronized with physical sensory elements (scent, wind) delivered through
-              xydrobe's proprietary hardware pod.
-            </p>
+            <p class="case-eyebrow">xydrobe / Niagara &amp; Sequencer</p>
+            <h3>Shiseido’s The Essence of Enmei</h3>
+            <p class="case-overview">At Macy’s Herald Square, guests travelled through a virtual Mount Ibuki. I built the VR environment, timed the transitions to guest interactions and combined live Niagara particles with baked effects to keep the experience running smoothly.</p>
             <ul class="tag-list">
               <li>Niagara particle systems</li>
               <li>Sequencer cinematic authoring</li>
@@ -433,7 +332,7 @@
     <div class="wrap">
       <p class="section-kicker">Self-directed</p>
       <h2 class="section-title">Personal Projects</h2>
-      <p class="section-intro">Skills-test projects built outside of production work, each with its own repo and documentation.</p>
+      <p class="section-intro">Experiments in vehicle physics and networked movement, with source code and design notes.</p>
 
       <div class="case-grid">
 
@@ -441,20 +340,15 @@
         <article class="case-study">
           <div class="case-media case-media-placeholder">
             <a href="https://github.com/LewisRollins/ProjectAutomatico" target="_blank" rel="noopener" class="repo-card">
-              <span class="repo-icon" aria-hidden="true">&#x1F5C2;</span>
+              <span class="repo-icon" aria-hidden="true">↗</span>
               <span>View on GitHub</span>
               <span class="repo-sub">LewisRollins/ProjectAutomatico</span>
             </a>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">Time-trial vehicle demo with a three-tier mission architecture</p>
-            <h3>ProjectAutomatico — Vehicle Interaction &amp; Mission Framework</h3>
-            <p class="case-overview">
-              A self-directed skills-test project: a complete vehicle interaction and mission
-              framework for a time-trial demo. Includes deliberate design decisions around
-              fairness (vehicle repositioning logic) and an event-driven HUD system. Fully
-              documented in the project README with clear architectural reasoning, not just code.
-            </p>
+            <p class="case-eyebrow">ProjectAutomatico / Vehicle physics</p>
+            <h3>A time trial with fair resets</h3>
+            <p class="case-overview">I built a time trial with vehicle resets that keep drivers from gaining an unfair advantage. Checkpoints send events to the mission system, and the HUD updates when the mission state changes.</p>
             <ul class="tag-list">
               <li>Vehicle physics / interaction</li>
               <li>Mission / event framework</li>
@@ -488,15 +382,9 @@
             </iframe>
           </div>
           <div class="case-body">
-            <p class="case-eyebrow">Networked multiplayer movement and combat from scratch</p>
-            <h3>Custom Replicated Movement System (2v2)</h3>
-            <p class="case-overview">
-              A 2v2 capture-point shooter built to demonstrate custom multiplayer movement
-              replication end to end. Client-side prediction with server reconciliation, a
-              custom movement component (ground/wall detection via traces, grapple physics,
-              dash with cooldown, double jump), and a modular ability system (projectile,
-              laser, shield) all replicated correctly across clients.
-            </p>
+            <p class="case-eyebrow">Multiplayer / 2v2</p>
+            <h3>Predicting player movement</h3>
+            <p class="case-overview">I built a capture-point shooter to test how grapples, dashes and double jumps feel over a network. The client predicts each move immediately and reconciles it with the server’s result.</p>
             <ul class="tag-list">
               <li>Network replication</li>
               <li>Client prediction / server reconciliation</li>
@@ -516,7 +404,7 @@
                   authority to prevent cheating.
                 </p>
                 <div class="shot-grid shot-grid-single">
-                  <img src="assets/images/2v2Pic.PNG" alt="2v2 custom networking gameplay" loading="lazy">
+                  <a href="assets/images/2v2Pic.PNG" target="_blank" rel="noopener"><img src="assets/images/2v2Pic.PNG" alt="2v2 custom networking gameplay" loading="lazy"></a>
                 </div>
               </div>
             </details>
@@ -599,11 +487,10 @@
   <!-- CONTACT -->
   <section id="contact" class="section contact-section">
     <div class="wrap contact-inner">
-      <p class="section-kicker">Get in touch</p>
-      <h2 class="section-title">Available for contract and full-time work</h2>
+      <p class="section-kicker">Perth, Western Australia</p>
+      <h2 class="section-title">Get in touch</h2>
       <p class="section-intro contact-intro">
-        Based in Perth, Western Australia. For Unreal Engine roles, email me with the
-        team, location and the systems you’re hiring for.
+        I’m open to contract and full-time Unreal Engine roles in gameplay, VR and simulation.
       </p>
       <a class="btn btn-primary btn-large" href="mailto:lewisjohnrollins@gmail.com">lewisjohnrollins@gmail.com</a>
     </div>
@@ -616,12 +503,12 @@
     <p>&copy; <span id="year"></span> Lewis J. Rollins</p>
     <div class="footer-links">
       <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/lewis-john-rollins/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/intro.js"></script>
+<script src="js/intro.js" defer></script>
 </body>
 </html>

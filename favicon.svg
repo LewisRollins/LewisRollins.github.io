@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0b0d"/>
-  <text x="32" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800"
-        fill="#4fd6ff" text-anchor="middle" letter-spacing="0.5">LR</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#302d24" stroke-width="3.2"><rect fill="#f9f6eb" stroke="none" width="40" height="40" rx="20"/><path d="M9 7v24h10M13 9h10v15q0 7-6 7M28 31l-5-9q10-1 8-8" /><circle cx="31" cy="9" r="3.5" fill="#a46623" stroke="none"/></svg>

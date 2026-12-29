@@ -11,8 +11,8 @@
   try {
     var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasHash = !!location.hash && location.hash.length > 1;
-    var seen = sessionStorage.getItem('introSeen') === '1';
-    if (!reduced && !hasHash && !seen && window.requestAnimationFrame) {
+    var requested = new URLSearchParams(location.search).has('intro');
+    if (!reduced && !hasHash && requested && window.requestAnimationFrame) {
       document.documentElement.classList.add('intro-active');
     }
   } catch (e) {}
@@ -41,14 +41,15 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="#top">LJR</a>
-    <nav class="main-nav" aria-label="Primary">
-      <a href="#work">Work</a>
+    <nav id="navigation" class="main-nav" aria-label="Primary">
+      <a href="#hero-project">Work</a>
       <a href="#personal">Personal Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
+      <a href="assets/docs/Lewis_Rollins_CV.pdf" class="cv-link">View CV</a>
     </nav>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="nav-toggle" aria-controls="navigation" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -124,16 +125,16 @@
 
         <div class="hero-reveal">
           <p class="hero-lede">
-            Seven years building real-time systems, procedural animation, and networked
-            multiplayer architecture across games, brand experiences, and product visualisation.
-            I turn ambiguous design problems into shipped, replicated, production-grade Unreal
-            Engine features.
+            I build gameplay and animation systems in Unreal Engine. Over seven years,
+            I’ve worked on everything from keeping VR avatars’ feet planted during turns
+            to synchronising player movement across a network.
           </p>
+          <p class="location">Perth, Western Australia · Open to full-time and contract roles</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#hero-project">See the flagship project</a>
+            <a class="btn btn-primary" href="#hero-project">View selected work ↓</a>
             <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
-            <a class="btn btn-ghost" href="https://github.com/LewisRollins" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/lewis-john-rollins-b5a4a8179/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="mailto:lewisjohnrollins@gmail.com">Email me</a>
+            <a href="?intro" class="play-intro">Explore animated intro</a>
           </div>
         </div>
         </div><!-- /.intro-swap -->
@@ -144,7 +145,13 @@
   <!-- HERO PROJECT -->
   <section id="hero-project" class="section hero-project">
     <div class="wrap">
-      <p class="section-kicker">Flagship project</p>
+      <nav class="projects" aria-label="Selected projects">
+        <a href="#animation"><span>01 / Animation</span>Procedural foot IK</a>
+        <a href="#work"><span>02 / Social VR</span>OTHERWORLD</a>
+        <a href="#cinematics"><span>03 / VFX</span>Shiseido</a>
+        <a href="#movement"><span>04 / Multiplayer</span>Movement prediction</a>
+      </nav>
+      <p id="animation" class="section-kicker">Featured project · Control Rig</p>
       <h2 class="case-title-xl">Procedural Walk Cycle &amp; Foot IK System</h2>
       <p class="case-subtitle">Full-body procedural locomotion for a social VR platform</p>
       <p class="case-hook">Zero animation assets &mdash; every step is calculated at runtime.</p>
@@ -168,13 +175,10 @@
 
       <div class="hero-project-body">
         <p>
-          Built a procedural walk cycle system using Unreal's Control Rig to replace static
-          animation with fully dynamic, physically grounded locomotion. The system calculates
-          foot placement from spline-based cycle timing, predicts landing spots ahead of
-          movement, and locks feet in place using rotate-around-point math to prevent
-          foot-sliding on turns. A calibration layer lets each user adjust their avatar's limb
-          ratios, so the same rig looks natural across different body proportions. Also refined
-          upper-body arm IK to remove overlap/twist artifacts during interactions.
+          I built a Control Rig that predicts where each foot will land and keeps it planted
+          while the player turns. Players can calibrate limb lengths, so the same rig works
+          across different avatar proportions. I also adjusted arm IK to prevent twisting
+          and overlap when players reach for objects.
         </p>
 
         <ul class="tag-list">
@@ -186,7 +190,7 @@
         </ul>
 
         <details class="breakdown">
-          <summary>Technical breakdown</summary>
+          <summary aria-label="Technical breakdown for Procedural Walk Cycle &amp; Foot IK System">Technical breakdown</summary>
           <div class="breakdown-content">
             <h3>The technical challenge</h3>
             <p>
@@ -218,10 +222,9 @@
       <p class="section-kicker">Professional work</p>
       <h2 class="section-title">OTHERWORLD</h2>
       <p class="section-intro">
-        Production feature work on OTHERWORLD, a social VR platform — content-driven backend
-        systems, avatar pipelines, and player-facing minigames. Joined in 2019 running the
-        venue's VR operations, progressed from junior to senior developer across 5+ years,
-        building an experience that reached ~376k unique visitors across four venues.
+        I joined OTHERWORLD in 2019 running VR venue operations and progressed from junior
+        to senior developer. Over five years I helped ship features for a social VR platform
+        that reached around 376,000 unique visitors across four venues.
       </p>
 
       <div class="case-grid">
@@ -251,7 +254,7 @@
               <li>Live data subscription</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for Content-Driven Portal &amp; Lobby System">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -300,7 +303,7 @@
               <li>Skeletal mesh runtime manipulation</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for Ready Player Me Avatar Loading Pipeline">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -347,7 +350,7 @@
               <li>Player-facing polish</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for Ghoston Gala — Archery Range &amp; Wheel of Fortune">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -377,7 +380,7 @@
 
       <div class="case-grid case-grid-single">
         <!-- Shiseido: The Essence of Enmei -->
-        <article class="case-study">
+        <article id="cinematics" class="case-study">
           <div class="case-media">
             <iframe
               src="https://player.vimeo.com/video/1027661995?app_id=122963"
@@ -405,7 +408,7 @@
               <li>Third-party hardware/software pipeline</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for Shiseido: The Essence of Enmei (xydrobe)">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -458,7 +461,7 @@
               <li>Technical documentation</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for ProjectAutomatico — Vehicle Interaction &amp; Mission Framework">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -474,7 +477,7 @@
         </article>
 
         <!-- 2v2 Custom Networking -->
-        <article class="case-study">
+        <article id="movement" class="case-study">
           <div class="case-media">
             <iframe
               src="https://www.youtube.com/embed/Q4XAJ5kw_1A"
@@ -501,7 +504,7 @@
               <li>Capture-point game logic</li>
             </ul>
             <details class="breakdown">
-              <summary>Technical breakdown</summary>
+              <summary aria-label="Technical breakdown for Custom Replicated Movement System (2v2)">Technical breakdown</summary>
               <div class="breakdown-content">
                 <h4>The technical challenge</h4>
                 <p>
@@ -540,24 +543,20 @@
         <p class="section-kicker">About</p>
         <h2 class="section-title">Lewis J. Rollins</h2>
         <p>
-          I'm an Unreal Engine Technical Designer with 7 years of experience building the
-          systems underneath interactive experiences: data-driven architecture, procedural
-          animation, real-time rendering pipelines, and networked multiplayer logic. I'm
-          equally comfortable in C++ and Blueprint, and I care more about whether a system is
-          architected to scale and adapt than whether it looks impressive in a single demo.
+          I started in VR venue operations at OTHERWORLD. Later, as a developer, I worked on
+          both sides of that experience, from the avatars players saw to the systems that
+          loaded their profiles and connected them to games.
         </p>
         <p>
-          My background spans full production lifecycles at scale (5+ years shipping features
-          on a live VR platform, across networking, AI, procedural animation, and backend
-          integration), client work spanning brand experiences and product visualisation, and
-          self-directed systems projects in data-driven configurators and physics simulation.
-          That range — games, brand experiences, and real-time product visualisation — means I
-          bring the same rigorous systems thinking wherever the project needs it, whether that's
-          gameplay, training simulation, archviz, or interactive product experiences.
+          As the sole technical contractor on a UE5 automotive configurator for The Experience
+          Studio, I built the Blueprint framework that switches vehicle variants, updates
+          materials and keeps track of the user’s selections at runtime.
         </p>
-        <p class="about-meta">
-          Based in Perth, Western Australia. Particularly drawn to simulation and real-time
-          visualisation work.
+        <p>
+          I prototype in Blueprints and use C++ to extend engine behaviour and debug systems.
+          My independent projects explore vehicle interactions, physics and multiplayer
+          prediction. I’m especially interested in technical design roles in gameplay,
+          simulation and real-time visualisation.
         </p>
         <a class="btn btn-ghost" href="assets/docs/Lewis_Rollins_CV.pdf" download>Download CV</a>
       </div>
@@ -566,7 +565,7 @@
         <dl class="skills-list">
           <div>
             <dt>C++ &amp; Engine Architecture</dt>
-            <dd>Comfortable navigating and debugging Unreal's C++ codebase (UCLASS/UPROPERTY/UFUNCTION, inheritance, polymorphism, VS/Rider debugging), primarily working Blueprint-first with C++ used for architecture-level extension and understanding engine internals.</dd>
+            <dd>Unreal reflection, inheritance, polymorphism and engine debugging in Visual Studio and Rider.</dd>
           </div>
           <div>
             <dt>Scripting</dt>
@@ -574,7 +573,7 @@
           </div>
           <div>
             <dt>Animation Programming</dt>
-            <dd>State machines, blend spaces, procedural systems, asset integration.</dd>
+            <dd>Control Rig, inverse kinematics, procedural locomotion, state machines and blend spaces.</dd>
           </div>
           <div>
             <dt>AI Programming</dt>
@@ -603,10 +602,10 @@
       <p class="section-kicker">Get in touch</p>
       <h2 class="section-title">Available for contract and full-time work</h2>
       <p class="section-intro contact-intro">
-        Open to Unreal Engine roles across gameplay, VR/simulation, and real-time product
-        visualisation &mdash; contract or full-time.
+        Based in Perth, Western Australia. For Unreal Engine roles, email me with the
+        team, location and the systems you’re hiring for.
       </p>
-      <a class="btn btn-primary btn-large" href="mailto:lewisjohnrollins@gmail.com">Email me &rarr;</a>
+      <a class="btn btn-primary btn-large" href="mailto:lewisjohnrollins@gmail.com">lewisjohnrollins@gmail.com</a>
     </div>
   </section>
 

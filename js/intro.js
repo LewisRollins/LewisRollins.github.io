@@ -1,7 +1,7 @@
 (function () {
   var html = document.documentElement;
   // The <head> inline script already decided whether this is safe to run
-  // (reduced-motion, deep-link, session-seen, and rAF support are all
+  // (reduced-motion, deep-link, explicit request, and rAF support are all
   // handled there). If the class isn't present, do nothing at all.
   if (!html.classList.contains('intro-active')) return;
 
@@ -27,6 +27,7 @@
   // The site content the intro "delivers" at the end of the scrub.
   var reveals = [
     { el: document.querySelector('.hero-lede'), start: 0.84, end: 0.94 },
+    { el: document.querySelector('.location'), start: 0.85, end: 0.95 },
     { el: document.querySelector('.hero-cta'), start: 0.87, end: 0.98 }
   ].filter(function (r) { return r.el; });
 
@@ -137,9 +138,6 @@
       r.el.style.transform = 'translateY(' + (16 * (1 - t)) + 'px)';
     });
 
-    if (progress >= 0.995) {
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-    }
   }
 
   var ticking = false;
